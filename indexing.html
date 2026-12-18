@@ -3,57 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blog Indexing Directory | ZI Ads Agency</title>
-<meta name="description" content="A directory of published ZI Ads Agency blog articles and their SEO-friendly URLs.">
+<title>Published Blog Indexing Directory | Zed Linker</title>
+<meta name="description" content="Find published Zed Linker blog articles and copy their permanent SEO-friendly URLs.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://ziadsagency.store/indexing.html">
+<link rel="canonical" href="https://zedlinker.store/indexing.html">
 <style>
 :root{--blue:#0b63ce;--ink:#14243a;--muted:#607086;--line:#dce6f1;--bg:#f6f9fd}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,Arial,sans-serif}
-.wrap{width:min(900px,92%);margin:40px auto}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
+.wrap{width:min(900px,92%);margin:36px auto}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px #173b610b}
 h1{line-height:1.2;margin:0 0 8px}.muted,.status{color:var(--muted)}.article{padding:18px 0;border-top:1px solid var(--line)}.url{overflow-wrap:anywhere;background:#f0f6ff;border-radius:9px;padding:10px;margin:8px 0;color:#164d89;font-size:14px}
 a{color:var(--blue);text-decoration:none}button{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <main class="wrap">
-<section class="card"><p><strong>ZI Ads Agency</strong></p><h1>Published Blog Articles</h1>
-<p class="muted">This page lists published blog posts from the website database. Copy each article URL and inspect it individually in Google Search Console.</p>
-<p class="status">Only posts with status <b>published</b> are displayed. Draft posts are excluded.</p></section>
+<section class="card"><p><strong>Zed Linker</strong></p><h1>Published Blog Articles</h1>
+<p class="muted">This directory loads published blog posts from Firestore. Copy an article's permanent URL and inspect it in Google Search Console.</p>
+<p class="status">Only published articles with a valid slug are shown. Draft posts are excluded.</p></section>
 <section class="card"><h2>Blog URLs</h2><div id="blogList" aria-live="polite"><p class="muted">Loading published articles…</p></div><p id="message" class="status"></p></section>
-<footer>© <span id="year"></span> ZI Ads Agency · <a href="https://ziadsagency.store/">Home</a></footer>
+<footer>© <span id="year"></span> Zed Linker · <a id="homeLink" href="https://zedlinker.store/">Home</a></footer>
 </main>
 <script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-const firebaseConfig = {
- apiKey:"AIzaSyAfXt_vKbHk4G5Uu_tsvU0c04JiiubXPss",
- authDomain:"zed-ads-cd7c2.firebaseapp.com",
- projectId:"zed-ads-cd7c2",
- storageBucket:"zed-ads-cd7c2.firebasestorage.app",
- messagingSenderId:"590702669175",
- appId:"1:590702669175:web:5a31df43cddccfb8208572"
-};
-const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
-const db=getFirestore(app), base="https://ziadsagency.store";
-const list=document.getElementById("blogList");
-document.getElementById("year").textContent=new Date().getFullYear();
+import { getFirestore, collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyAfXt_vKbHk4G5Uu_tsvU0c04JiiubXPss",authDomain:"zed-ads-cd7c2.firebaseapp.com",projectId:"zed-ads-cd7c2",storageBucket:"zed-ads-cd7c2.firebasestorage.app",messagingSenderId:"590702669175",appId:"1:590702669175:web:5a31df43cddccfb8208572"};
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);const db=getFirestore(app);
+const base="https://zedlinker.store";
+const list=document.getElementById("blogList");document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("homeLink").href=base+"/";
+document.querySelector('link[rel="canonical"]').href=base+"/indexing.html";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urlFor=slug=>base+"/blog/"+encodeURIComponent(slug);
-function copyUrl(url,btn){
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(()=>{btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy URL",1500)}).catch(()=>prompt("Copy URL:",url))}
- else prompt("Copy URL:",url);
-}
-async function load(){
- try{
-  const snap=await getDocs(query(collection(db,"blogs"),where("status","==","published")));
-  const blogs=snap.docs.map(d=>d.data()).filter(b=>typeof b.slug==="string"&&b.slug.trim());
-  if(!blogs.length){list.innerHTML='<p class="muted">No published blogs with a valid slug were found.</p>';return}
-  list.innerHTML=blogs.map(b=>`<article class="article"><h3>${esc(b.title||"Untitled article")}</h3><p class="muted">${esc(b.excerpt||"")}</p><div class="url">${esc(urlFor(b.slug.trim()))}</div><a href="${esc(urlFor(b.slug.trim()))}" target="_blank" rel="noopener">Open article URL</a><p><button type="button" class="copyBtn">Copy URL</button></p></article>`).join("");
-  list.querySelectorAll(".copyBtn").forEach((btn,i)=>btn.addEventListener("click",()=>copyUrl(urlFor(blogs[i].slug.trim()),btn)));
-  document.getElementById("message").textContent=blogs.length+" published article(s) found. Submit each working URL in Google Search Console.";
- }catch(e){console.error(e);list.innerHTML='<p class="muted">Could not load blogs. Check public Firestore read permissions and Firebase configuration.</p>'}
-}
+function copyUrl(url,btn){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(()=>{btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy URL",1500)}).catch(()=>prompt("Copy URL:",url))}else prompt("Copy URL:",url)}
+async function load(){try{
+ const snap=await getDocs(query(collection(db,"blogs"),where("status","==","published"),limit(150)));
+ const blogs=snap.docs.map(d=>d.data()).filter(b=>typeof b.slug==="string"&&b.slug.trim()).sort((a,b)=>String(a.title||"").localeCompare(String(b.title||"")));
+ if(!blogs.length){list.innerHTML='<p class="muted">No published blogs with a valid slug were found.</p>';return}
+ list.innerHTML=blogs.map(b=>{const url=urlFor(b.slug.trim());return `<article class="article"><h3>${esc(b.title||"Untitled article")}</h3><p class="muted">${esc(b.excerpt||"")}</p><div class="url">${esc(url)}</div><a href="${esc(url)}" target="_blank" rel="noopener">Open article URL</a><p><button type="button" class="copyBtn">Copy URL</button></p></article>`}).join("");
+ list.querySelectorAll(".copyBtn").forEach((btn,i)=>btn.addEventListener("click",()=>copyUrl(urlFor(blogs[i].slug.trim()),btn)));
+ document.getElementById("message").textContent=blogs.length+" published article(s) found. Submit each working URL individually in Google Search Console.";
+ }catch(e){console.error(e);list.innerHTML='<p class="muted">Could not load blogs. Check the Firebase configuration and public Firestore read permission for published blog documents.</p>'}}
 load();
 </script>
 </body></html>
