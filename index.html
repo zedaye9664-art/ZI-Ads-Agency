@@ -26,67 +26,6 @@
 .heroGrid>div:nth-child(2){animation-delay:.12s}
 @keyframes softRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* ZI Ads Agency motion: cinematic but lightweight */
-.hero{position:relative;isolation:isolate}
-.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
-.hero:before{width:340px;height:340px;right:-90px;top:-130px;background:radial-gradient(circle,rgba(69,157,255,.22),rgba(69,157,255,0) 70%);animation:ambientDrift 12s ease-in-out infinite alternate}
-.hero:after{width:260px;height:260px;left:-110px;bottom:-130px;background:radial-gradient(circle,rgba(11,99,206,.13),rgba(11,99,206,0) 70%);animation:ambientDrift 15s ease-in-out infinite alternate-reverse}
-.heroPanel{position:relative;overflow:hidden;animation:panelFloat 6s ease-in-out infinite}
-.heroPanel:before{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);animation:panelShine 8s ease-in-out infinite;pointer-events:none}
-.logo{animation:logoPulse 4s ease-in-out infinite}
-.serviceIcon{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
-.card{transform:translateZ(0);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease,border-color .4s ease}
-.card:hover{transform:translateY(-8px);box-shadow:0 18px 42px rgba(19,61,105,.14);border-color:#b9d7f7}
-.card:hover .serviceIcon{transform:translateY(-4px) rotate(-5deg) scale(1.06);box-shadow:0 10px 20px rgba(11,99,206,.13)}
-.btn,button{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn:after,button:after{content:"";position:absolute;inset:0 auto 0 -120%;width:65%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
-.btn:hover:after,button:hover:after{left:150%}
-.btn:hover,button:hover{box-shadow:0 8px 20px rgba(11,99,206,.18)}
-.reveal-ready .reveal{opacity:0;transform:translateY(34px) scale(.985);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms)}
-.reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-.reveal-ready .reveal-left{transform:translateX(-38px);opacity:0}
-.reveal-ready .reveal-left.is-visible{transform:translateX(0);opacity:1}
-.reveal-ready .reveal-right{transform:translateX(38px);opacity:0}
-.reveal-ready .reveal-right.is-visible{transform:translateX(0);opacity:1}
-.heroGrid>div:first-child{animation:heroTextIn .9s .08s both cubic-bezier(.2,.8,.2,1)}
-.heroGrid>div:nth-child(2){animation:heroPanelIn 1s .2s both cubic-bezier(.2,.8,.2,1),panelFloat 6s 1.2s ease-in-out infinite}
-.miniStat{transition:padding-left .3s ease,background .3s ease}
-.miniStat:hover{padding-left:8px;background:linear-gradient(90deg,#f2f8ff,transparent)}
-.announcementSlotFixed{will-change:transform,opacity}
-.announcement{animation:announcementEnter .55s cubic-bezier(.2,.8,.2,1) both}
-.wa{animation:waBreath 3s ease-in-out infinite}
-@keyframes ambientDrift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(-28px,24px,0) scale(1.12)}}
-@keyframes panelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes panelShine{0%,65%,100%{left:-55%}82%{left:130%}}
-@keyframes logoPulse{0%,100%{box-shadow:0 7px 18px #0b63ce35}50%{box-shadow:0 9px 28px #0b63ce65}}
-@keyframes heroTextIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-@keyframes heroPanelIn{from{opacity:0;transform:translateX(28px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes announcementEnter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes waBreath{0%,100%{box-shadow:0 7px 25px #092b5040}50%{box-shadow:0 8px 30px #19b86670}}
-@media(max-width:700px){.card:hover{transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.heroPanel,.heroPanel:before,.logo,.wa,.announcement{animation:none!important}.reveal-ready .reveal,.reveal-ready .reveal-left,.reveal-ready .reveal-right{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
-
-
-/* ZI cinematic motion layer: visible, interactive and lightweight */
-.hero{position:relative;isolation:isolate;overflow:hidden}
-.heroMotionCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
-.heroMotionGlow{position:absolute;inset:-30%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(38,139,255,.08) 65deg,transparent 125deg,rgba(25,183,128,.06) 205deg,transparent 270deg);filter:blur(30px);animation:ziGlowOrbit 22s linear infinite}
-.heroGrid{position:relative;z-index:1}
-.hero h1{background:linear-gradient(100deg,#14243a 0%,#0b63ce 45%,#168bba 68%,#14243a 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:ziTextFlow 8s ease-in-out infinite}
-.heroPanel{transform-style:preserve-3d;will-change:transform}
-.heroPanel h3,.heroPanel .miniStat{position:relative;z-index:1}
-.card{transform-style:preserve-3d;will-change:transform}
-.card .serviceIcon{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
-.card:hover .serviceIcon{filter:drop-shadow(0 8px 10px rgba(11,99,206,.18))}
-.btn:after,button:after{content:"";position:absolute;inset:-40% auto -40% -70%;width:42%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transition:left .65s ease;pointer-events:none}
-.btn:hover:after,button:hover:after{left:130%}
-.zi-scroll-progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,#0b63ce,#24c48e,#57b8ff);box-shadow:0 1px 8px rgba(11,99,206,.35);pointer-events:none}
-@keyframes ziGlowOrbit{to{transform:rotate(360deg)}}
-@keyframes ziTextFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@media(max-width:700px){.heroMotionCanvas{opacity:.55}.heroMotionGlow{filter:blur(42px)}.hero h1{background-size:180% auto}}
-@media(prefers-reduced-motion:reduce){.heroMotionCanvas,.heroMotionGlow{display:none!important}.hero h1{animation:none!important;color:var(--ink);background:none}.zi-scroll-progress{display:none}}
-
 </style>
 </head>
 <body>
@@ -99,7 +38,7 @@
 <div class="announcementSlotFixed" id="announcementSlot" aria-live="polite"></div>
 <main id="publicSite">
 <div id="homePage">
-<section class="hero"><canvas class="heroMotionCanvas" id="heroMotionCanvas" aria-hidden="true"></canvas><div class="heroMotionGlow" aria-hidden="true"></div><div class="container heroGrid"><div><div class="eyebrow">ZI Ads Agency · Pakistan</div><h1>Grow Your Business With Smarter Digital Advertising</h1><p>Reach the right audience through thoughtful advertising, practical campaign planning and digital promotion services.</p><div class="heroActions"><a class="btn" href="#inquiry">Get Started <span>→</span></a><a class="btn outline" href="#plans">View Plans</a></div></div><div class="heroPanel"><h3>Advertising services built around your goals</h3><div class="miniStat"><b>Google Ads</b><span>Search & campaign planning</span></div><div class="miniStat"><b>Meta Ads</b><span>Facebook & Instagram</span></div><div class="miniStat"><b>Promotion</b><span>Websites, channels & products</span></div><div class="miniStat"><b>Clear pricing</b><span>Budget + agency charges</span></div></div></div></section>
+<section class="hero"><div class="container heroGrid"><div><div class="eyebrow">ZI Ads Agency · Pakistan</div><h1>Grow Your Business With Smarter Digital Advertising</h1><p>Reach the right audience through thoughtful advertising, practical campaign planning and digital promotion services.</p><div class="heroActions"><a class="btn" href="#inquiry">Get Started <span>→</span></a><a class="btn outline" href="#plans">View Plans</a></div></div><div class="heroPanel"><h3>Advertising services built around your goals</h3><div class="miniStat"><b>Google Ads</b><span>Search & campaign planning</span></div><div class="miniStat"><b>Meta Ads</b><span>Facebook & Instagram</span></div><div class="miniStat"><b>Promotion</b><span>Websites, channels & products</span></div><div class="miniStat"><b>Clear pricing</b><span>Budget + agency charges</span></div></div></div></section>
 <section id="services"><div class="container"><div class="sectionHead"><div class="eyebrow">What we do</div><h2>Our Services</h2><p>Choose a service that matches your business objective. Scope and campaign details are confirmed before work begins.</p></div><div class="grid" id="servicesGrid">
 <div class="card"><div class="serviceIcon website" aria-label="Website icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><h3>Website Promotion</h3><p>Promote your website with audience-focused digital campaigns.</p><a href="#inquiry">Request details →</a></div>
 <div class="card"><div class="serviceIcon facebook" aria-label="Facebook logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.2V13H10v8z"/></svg></div><h3>Facebook Page Promotion</h3><p>Support your page visibility and audience growth campaigns.</p><a href="#inquiry">Request details →</a></div>
@@ -276,37 +215,7 @@ function renderPublicData(){
  const active=cache.announcements.find(x=>x.status==="published");
  $("announcementSlot").innerHTML=active?`<div class="announcement"><div class="announcementText">${esc(active.text)}</div>${active.buttonLabel&&active.buttonUrl?`<div class="announcementActions"><a class="btn secondary" href="${esc(active.buttonUrl)}" target="_blank" rel="noopener">${esc(active.buttonLabel)}</a></div>`:""}</div>`:"";lastScrollY=window.scrollY||0;if(lastScrollY<=8)$("announcementSlot").classList.remove("is-hidden");else $("announcementSlot").classList.add("is-hidden");
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-readblog]");if(!b)return;const blog=cache.blogs.find(x=>x.id===b.dataset.readblog);if(!blog)return;const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(blog.seoTitle||blog.title)}</title><meta name="description" content="${esc(blog.metaDescription||blog.excerpt||"")}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px/1.8 system-ui;max-width:760px;margin:40px auto;padding:0 20px;color:#20334b}h1{line-height:1.2}pre{white-space:pre-wrap}</style></head><body><h1>${esc(blog.title)}</h1><p>${esc(blog.excerpt||"")}</p><article>${esc(blog.content).replace(/\n/g,"<br>")}</article><p><a href="https://ziadsagency.store">ZI Ads Agency</a></p>
-
-
-
-<script>
-/* Functional motion system for ZI Ads Agency. It does not touch Firebase or form logic. */
-(function(){
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const hero=document.querySelector('.hero');
- const canvas=document.getElementById('heroMotionCanvas');
- if(!reduce&&hero&&canvas){
-  const ctx=canvas.getContext('2d');
-  if(ctx){
-   let w=0,h=0,dpr=1,raf=0,points=[],pointer={x:-1000,y:-1000};
-   const makePoints=()=>{const count=Math.max(24,Math.min(64,Math.round(w*h/18000)));points=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:1+Math.random()*2.2,phase:Math.random()*Math.PI*2}));};
-   const resize=()=>{const r=hero.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);makePoints();};
-   const draw=()=>{ctx.clearRect(0,0,w,h);const t=performance.now()*.001;for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;const dx=pointer.x-p.x,dy=pointer.y-p.y,dist=Math.hypot(dx,dy);if(dist<125){p.x-=dx*.0008;p.y-=dy*.0008;}const pulse=.65+.35*Math.sin(t*1.7+p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);ctx.fillStyle='rgba(11,99,206,'+(.32+.3*pulse)+')';ctx.fill();for(let j=i+1;j<points.length;j++){const q=points[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<125){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(38,126,207,'+((1-dd/125)*.19)+')';ctx.lineWidth=.8;ctx.stroke();}}}if(pointer.x>-500){const g=ctx.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,155);g.addColorStop(0,'rgba(39,153,255,.12)');g.addColorStop(1,'rgba(39,153,255,0)');ctx.fillStyle=g;ctx.fillRect(pointer.x-155,pointer.y-155,310,310);}raf=requestAnimationFrame(draw);};
-   const onMove=e=>{const r=hero.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;};
-   const onLeave=()=>{pointer.x=-1000;pointer.y=-1000;};
-   resize();hero.addEventListener('pointermove',onMove,{passive:true});hero.addEventListener('pointerleave',onLeave,{passive:true});window.addEventListener('resize',resize,{passive:true});
-   const visibility=()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)draw();};document.addEventListener('visibilitychange',visibility);draw();
-  }
- }
- // Scroll progress indicator
- if(!reduce){const bar=document.createElement('div');bar.className='zi-scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);let busy=false;const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';busy=false;};window.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(update);}},{passive:true});window.addEventListener('resize',update,{passive:true});update();}
- // Gentle pointer tilt for service/plan cards on devices that support hover.
- if(!reduce&&window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('#publicSite .card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3.5)+'deg) rotateY('+(x*4.5)+'deg) translateY(-4px)';},{passive:true});card.addEventListener('pointerleave',()=>{card.style.transform='';},{passive:true});});}
-})();
-</script>
-
-</body></html>`);w.document.close()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-readblog]");if(!b)return;const blog=cache.blogs.find(x=>x.id===b.dataset.readblog);if(!blog)return;const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(blog.seoTitle||blog.title)}</title><meta name="description" content="${esc(blog.metaDescription||blog.excerpt||"")}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px/1.8 system-ui;max-width:760px;margin:40px auto;padding:0 20px;color:#20334b}h1{line-height:1.2}pre{white-space:pre-wrap}</style></head><body><h1>${esc(blog.title)}</h1><p>${esc(blog.excerpt||"")}</p><article>${esc(blog.content).replace(/\n/g,"<br>")}</article><p><a href="https://ziadsagency.store">ZI Ads Agency</a></p></body></html>`);w.document.close()});
 
 $("inquiryForm").addEventListener("submit",async e=>{
  e.preventDefault();const btn=$("submitInquiry"),msg=$("formMessage");msg.textContent="";
@@ -334,38 +243,5 @@ async function publicLoad(){
  }catch(e){console.warn("Public Firebase content unavailable",e)}
 }
 publicLoad();
-</script>
-<script>
-/* Scroll-triggered reveals, staggered cards and gentle hero depth */
-(function(){
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced||!('IntersectionObserver' in window))return;
- document.documentElement.classList.add('reveal-ready');
- const selector='#publicSite .sectionHead,#publicSite .heroPanel,#publicSite .grid > .card,#publicSite .split > *,#publicSite .calculator,#publicSite .faq details,#publicSite .cta,#publicSite .legalText';
- let io;
- function scan(root){
-  if(!io||!root)return;
-  root.querySelectorAll(selector).forEach(el=>{
-   if(el.dataset.motionReady)return;
-   el.dataset.motionReady='1';el.classList.add('reveal');
-   if(el.matches('.split > :first-child'))el.classList.add('reveal-left');
-   if(el.matches('.split > :last-child'))el.classList.add('reveal-right');
-   const siblings=el.parentElement?Array.from(el.parentElement.children).filter(x=>x.matches('.card,details')):[];
-   const i=siblings.indexOf(el);if(i>=0)el.style.setProperty('--reveal-delay',Math.min(i*90,450)+'ms');
-   io.observe(el);
-  });
- }
- function init(){
-  io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -45px 0px'});
-  const root=document.getElementById('publicSite');scan(root||document);
-  if(root)new MutationObserver(()=>scan(root)).observe(root,{childList:true,subtree:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- const hero=document.querySelector('.hero');
- if(hero&&window.matchMedia('(pointer:fine)').matches){
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--pointer-x',((e.clientX-r.left)/r.width-.5)*12+'px');hero.style.setProperty('--pointer-y',((e.clientY-r.top)/r.height-.5)*8+'px')},{passive:true});
-  hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--pointer-x','0px');hero.style.setProperty('--pointer-y','0px')},{passive:true});
- }
-})();
 </script>
 </body></html>
